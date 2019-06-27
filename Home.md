@@ -31,7 +31,7 @@ First sector (2048-14680063, default 2048):
 Last sector, +sectors or +size{K,M,G,T,P} (2048-14680063, default 14680063): +1M
 ```
 
-3.2. Create a parition for the root file system:
+3.2. Create a partition fot the the boot files
 
 ```
 Command (m for help): n
@@ -39,12 +39,12 @@ Partition type
    p   primary (1 primary, 0 extended, 3 free)
    e   extended (container for logical partitions)
 Select (default p): p
-Partition number (1,2,4, default 1): 2
+Partition number (1,2,4, default 1): 
 First sector (4096-14680063, default 4096): 
-Last sector, +sectors or +size{K,M,G,T,P} (4096-14680063, default 14680063): +6G
+Last sector, +sectors or +size{K,M,G,T,P} (4096-14680063, default 14680063): +100M
 ```
 
-3.3. Create a partition fot the the boot files
+3.3. Create a parition for the root file system:
 
 ```
 Command (m for help): n
@@ -52,9 +52,9 @@ Partition type
    p   primary (2 primary, 0 extended, 2 free)
    e   extended (container for logical partitions)
 Select (default p): p
-Partition number (1,4, default 1): 
-First sector (12587008-14680063, default 12587008): 
-Last sector, +sectors or +size{K,M,G,T,P} (12587008-14680063, default 14680063): 
+Partition number (2,4, default 2): 
+First sector (208896-14680063, default 208896): 
+Last sector, +sectors or +size{K,M,G,T,P} (208896-14680063, default 14680063): 
 ```
 
 3.4. Change the preloader partition type to unknown:
