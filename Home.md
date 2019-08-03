@@ -168,7 +168,7 @@ make LOCALVERSION= zImage -j8
 7. Compile loadable molues
 
 ```
-make modules
+make modules LOCALVERSION=
 ```
 
 8. Install modules to the rootfs for the system
