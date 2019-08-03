@@ -103,4 +103,74 @@ sudo mkfs.ext4 /dev/loop{X}p2
 sudo dd if=preloader/preloader-mkpimage.bin of=/dev/loop{X}p3 bs=64k seek=0
 ```
 
-# BUILDROOT
+# ROOT FILESYSTEM
+
+1. Download Ubuntu base
+2. Mount the SD card ext4 partition
+3. Untar the ubuntu base
+4. Mount the system directories
+5. chroot
+6. Install packages
+
+# KERNEL
+
+1. Clone the repository
+
+```
+git clone https://github.com/altera-opensource/linux-socfpga.git linux-socfpga
+cd linux-socfpga
+```
+
+2. Chage to the last branch (socfpga-5.1 when this was written)
+
+```
+git checkout socfpga-5.1
+```
+
+3. Set environment variables
+
+```
+export ARCH=arm
+export CROSS_COMPILE=arm-linux-gnueabihf-
+```
+
+4. Apply the defaults for our architecture
+
+```
+make socfpga_defconfig
+```
+
+5. Enter the configuration menu
+
+```
+make menuconfig
+```
+
+and mark the option `enable UEFI runtime support` in `Boot options` submenu.
+
+6. Compile kernel image
+
+```
+make zImage -j8
+```
+
+7. Compile loadable molues
+
+```
+make modules
+```
+
+8. Install modules to the rootfs for the system
+
+```
+sudo make modules_install ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- INSTALL_MOD_PATH={/path/to/rootfs}
+```
+
+OBS: see the [Card Partitioning](#card-partitioning) section to find the rootfs.
+
+# FINALIZING
+
+1. Umount system directories
+2. Umount rootfs image
+3. Umount SD image
+4. Write image to the actual SD card
