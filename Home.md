@@ -145,13 +145,24 @@ make socfpga_defconfig
 ```
 make menuconfig
 ```
+And make the following changes:
 
-and mark the option `enable UEFI runtime support` in `Boot options` submenu.
+- `General setup`:
+    - uncheck `Automatically append version information to the version string`
+- `Boot options`:
+    - check `enable UEFI runtime support`
+- check `Enable the block layer`:
+    - check `Support for large (2TB+) block devices and files`
+- `Device Drivers`:
+    - check <*> `FPGA Configuration Framework`
+        - check <*> `Altera Arria-V/Cyclone-V/Stratix-V CvP FPGA Manager` 
+- `File systems`:
+    - check <*> `The Extended 4 (ext4) filesystem`
 
 6. Compile kernel image
 
 ```
-make zImage -j8
+make LOCALVERSION= zImage -j8
 ```
 
 7. Compile loadable molues
